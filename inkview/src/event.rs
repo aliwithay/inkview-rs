@@ -89,6 +89,9 @@ pub enum Event {
     PointerDown { x: i32, y: i32 },
     PointerMove { x: i32, y: i32 },
     PointerUp { x: i32, y: i32 },
+    TouchDown { x: i32, y: i32 },
+    TouchUp { x: i32, y: i32 },
+    TouchMove { x: i32, y: i32 },
 }
 
 impl Event {
@@ -114,6 +117,9 @@ impl Event {
             bindings::EVT_POINTERDOWN => Event::PointerDown { x: par1, y: par2 },
             bindings::EVT_POINTERMOVE => Event::PointerMove { x: par1, y: par2 },
             bindings::EVT_POINTERUP => Event::PointerUp { x: par1, y: par2 },
+            bindings::EVT_TOUCHDOWN => Event::TouchDown { x: par1, y: par2 },
+            bindings::EVT_TOUCHUP => Event::TouchUp { x: par1, y: par2 },
+            bindings::EVT_TOUCHMOVE => Event::TouchMove { x: par1, y: par2 },
             _ => return None,
         };
 
